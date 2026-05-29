@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85542b390a7183e4c9181766fa8f05f5, type: 3}
+  m_Name: Skill Data - Double Echo
+  m_EditorClassIdentifier: 
+  cost: 3
+  unlockedByDefault: 0
+  skillType: 0
+  upgradeData:
+    upgradeType: 2
+    cooldown: 3
+  skillName: Double Echo
+  skillDescription: 'Create a Time Echo on arrival.
+
+    Inherits all upgrades of
+    Time Echo ability.'
+  icon: {fileID: -1239476171, guid: 0b33c7b9c40294e48bb4bb105514c40c, type: 3}

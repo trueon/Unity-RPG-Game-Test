@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: 5459ddd550c8c2949844627f4984c891
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - lightningStrikeVfx: {fileID: 7309534324318092870, guid: 6d5bbb8284f98d346a1729d3ad259b28, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
