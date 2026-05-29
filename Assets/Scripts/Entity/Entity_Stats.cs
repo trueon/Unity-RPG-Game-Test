@@ -10,6 +10,8 @@ public class Entity_Stats : MonoBehaviour
     public Stat_DefenseGroup defense;
     public Stat_MajorGroup major;
 
+
+    // determines which kind of element is used for the attack and how much damage it deals for calculations
     public float GetElementalDamage(out ElementType element, float scaleFactor = 1)
     {
         float fireDamage = offense.fireDamage.GetValue();
@@ -47,6 +49,7 @@ public class Entity_Stats : MonoBehaviour
         return finalDamage * scaleFactor;
     }
 
+    // gets the elemental resistance for the entity for damage calculations
     public float GetElementalResistance(ElementType elementType)
     {
         float baseResistance = 0;
@@ -70,6 +73,7 @@ public class Entity_Stats : MonoBehaviour
         return Mathf.Clamp(resistance, 0, resistanceCap);
     }
 
+    // gets the physical damage dealt to be used for damage calculations
     public float GetPhysicalDamage(out bool isCrit, float scaleFactor = 1)
     {
         float baseDamage = offense.damage.GetValue();
@@ -90,12 +94,14 @@ public class Entity_Stats : MonoBehaviour
         return finalDamage;
     }
 
+    // takes armor penetration stat into account for damage calculations
     public float GetArmorPenetration()
     {
         float finalReduction = offense.armorPenetration.GetValue() / 100;
         return finalReduction;
     }
 
+    // gets the armor mitigation for damage calculations
     public float GetArmorMitigation(float armorReduction)
     {
         float baseArmor = defense.armor.GetValue();
@@ -110,6 +116,7 @@ public class Entity_Stats : MonoBehaviour
         return Mathf.Clamp(mitigation, 0, mitigationCap) * reductionMultiplier;
     }
 
+    // gets the max health
     public float GetMaxHealth()
     {
         float baseHealth = resources.maxHealth.GetValue();
@@ -119,6 +126,8 @@ public class Entity_Stats : MonoBehaviour
         return finalMaxHealth;
     }
 
+
+    // gets the evasion, which determines if an attack is dodged
     public float GetEvasion()
     {
         float baseEvasion = defense.evasion.GetValue();
@@ -130,6 +139,7 @@ public class Entity_Stats : MonoBehaviour
         return Mathf.Clamp(totalEvasion, 0, evasionCap);
     }
 
+    // organized stats for ease of use
     public Stat GetStatByType(StatType type)
     {
         switch (type)
@@ -169,6 +179,8 @@ public class Entity_Stats : MonoBehaviour
 
         }
     }
+
+    // organizes stat spread to be used in the inspector 
 
     [ContextMenu("Update Default Stat Setup")]
     public void ApplyDefaultStatSetup()

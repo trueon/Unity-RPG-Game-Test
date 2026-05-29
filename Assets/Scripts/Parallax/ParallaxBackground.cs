@@ -16,6 +16,8 @@ public class ParallaxBackground : MonoBehaviour
         CalculateBackgroundWidth();
     }
 
+    // every fixed update it adjusts the background slightly for a parallax effect
+    // based on the background image's side, position, and the camera position
     private void FixedUpdate()
     {
         float currentCameraPositionX = mainCamera.transform.position.x;
@@ -31,7 +33,8 @@ public class ParallaxBackground : MonoBehaviour
             layer.LoopBackground(cameraLeftEdge, cameraRightEdge);
         }
     }
-
+    
+    // calculates how wide the image used is 
     private void CalculateBackgroundWidth()
     {
         foreach (ParallaxLayer layer in backgroundLayers)

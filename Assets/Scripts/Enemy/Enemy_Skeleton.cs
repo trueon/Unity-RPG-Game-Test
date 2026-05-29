@@ -4,6 +4,8 @@ public class Enemy_Skeleton : Enemy, ICounterable
 {
     public bool CanBeCountered { get => canBeStunned; }
 
+
+    // initiallizes the states for enemies
     protected override void Awake()
     {
         base.Awake();

@@ -78,6 +78,7 @@ public class Player : Entity
     }
 
 
+    // terribly ugly code to handle how long the player should be slowed
     protected override IEnumerator SlowDownEntityCo(float duration, float slowMultiplier)
     {
         float speedMultiplier = 1 - slowMultiplier;
@@ -182,6 +183,7 @@ public class Player : Entity
         stateMachine.ChangeState(basicAttackState);
     }
 
+    // enables basic inputs like movement or skill usage
     private void OnEnable()
     {
         input.Enable();

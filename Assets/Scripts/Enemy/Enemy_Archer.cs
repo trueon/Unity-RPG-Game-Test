@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Enemy_Archer : Enemy
 {
+    // unfinished archer class
     protected override void Awake()
     {
         base.Awake();

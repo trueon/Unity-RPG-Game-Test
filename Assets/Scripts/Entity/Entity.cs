@@ -31,6 +31,8 @@ public class Entity : MonoBehaviour
     private Coroutine slowDownCo;
     protected bool hasBeenSlowed = false;
 
+
+    // initializes basic components all entities have
     protected virtual void Awake()
     {
         anim = GetComponentInChildren<Animator>();
@@ -50,11 +52,13 @@ public class Entity : MonoBehaviour
         stateMachine.UpdateActiveState();
     }
 
+    // template for entity death
     public virtual void EntityDeath()
     {
 
     }
-
+    
+    // template for entities that can be slowed
     public virtual void SlowDownEntity(float duration, float slowMultiplier)
     {
         if (slowDownCo != null)
@@ -63,6 +67,7 @@ public class Entity : MonoBehaviour
         slowDownCo = StartCoroutine(SlowDownEntityCo(duration, slowMultiplier));
     }
 
+    // template for entities that can be slowed
     protected virtual IEnumerator SlowDownEntityCo(float duration, float slowMultiplier)
     {
         yield return null;
@@ -73,6 +78,7 @@ public class Entity : MonoBehaviour
         stateMachine.currentState.CallAnimationTrigger();
     }
 
+    // makes the entity receive knockback
     public void ReceiveKnockback(Vector2 knockback, float duration)
     {
         if (knockbackCo != null)
@@ -81,6 +87,7 @@ public class Entity : MonoBehaviour
         knockbackCo = StartCoroutine(KnockbackCo(knockback, duration));
     }
 
+    // coroutine for how long the entity is knocked back
     private IEnumerator KnockbackCo(Vector2 knockback, float duration)
     {
         isKnocked = true;
@@ -92,6 +99,7 @@ public class Entity : MonoBehaviour
         isKnocked = false;
     }
 
+    // sets velocity of the entity
     public void SetVelocity(float xVelocity, float yVelocity)
     {
         if (isKnocked)
@@ -101,6 +109,8 @@ public class Entity : MonoBehaviour
         HandleFlip(xVelocity);
     }
 
+
+    // flips the entity 180 degrees
     public void Flip()
     {
         transform.Rotate(0, 180, 0);
@@ -110,6 +120,7 @@ public class Entity : MonoBehaviour
         OnFlipped?.Invoke();
     }
 
+    // flips the entity if they turn around
     public void HandleFlip(float xVelocity)
     {
         if (xVelocity > 0 && !isFacingRight)
@@ -118,6 +129,7 @@ public class Entity : MonoBehaviour
             Flip();
     }
 
+    // determines if walls are detected in front of the entity
     public virtual void HandleCollisionDetection()
     {
         if (secondaryWallCheck != null)
@@ -130,6 +142,7 @@ public class Entity : MonoBehaviour
             isWallDetected = Physics2D.Raycast(primaryWallCheck.position, Vector2.right, wallCheckDistance * facingDirection, whatIsGround);
     }
 
+    // quality of life visual for debugging raycasts
     public virtual void OnDrawGizmos()
     {
         Gizmos.color = Color.red;

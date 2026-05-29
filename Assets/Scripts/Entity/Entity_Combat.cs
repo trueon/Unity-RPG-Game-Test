@@ -25,6 +25,7 @@ public class Entity_Combat : MonoBehaviour
         stats = GetComponent<Entity_Stats>();
     }
 
+    // gets all stats, resulting damage, target, and applies damage depending on them
     public void PerformAttack()
     {
 
@@ -50,6 +51,7 @@ public class Entity_Combat : MonoBehaviour
         }
     }
 
+    // applies status effects on the target
     public void ApplyStatusEffect(Transform target, ElementType elementType, float scaleFactor = 1)
     {
         Entity_StatusHandler statusHandler = target.GetComponent<Entity_StatusHandler>();
@@ -76,11 +78,13 @@ public class Entity_Combat : MonoBehaviour
 
     }
 
+    // checks any colliders in the attack radius
     protected Collider2D[] GetDetectedColliders()
     {
         return Physics2D.OverlapCircleAll(targetCheck.position, targetCheckRadius, whatIsTarget);
     }
 
+    // quality of life visual for raycast debugging
     private void OnDrawGizmos()
     {
         Gizmos.DrawWireSphere(targetCheck.position, targetCheckRadius);

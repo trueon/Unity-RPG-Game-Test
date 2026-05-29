@@ -11,6 +11,7 @@ public class Object_Chest : MonoBehaviour, IDamageable
     [Header("Open Details")]
     [SerializeField] private Vector2 chestKnockback;
 
+    // makes the chest get knocked back a little and then open when hit
     public bool TakeBaseDamage(float damage, Transform damageDealer, float elementalDamage = 0, ElementType elementType = ElementType.None)
     {
         fx.PlayOnDamageVfx();

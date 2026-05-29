@@ -24,6 +24,7 @@ public class Entity_StatusHandler : MonoBehaviour
         entityHealth = GetComponent<Entity_Health>();
     }
 
+    // calculates all resistances and bonuses and applies the resulting amount of lighting status
     public void ApplyElectrifyEffect(float duration, float damage, float charge)
     {
         float lightningResistance = entityStats.GetElementalResistance(ElementType.Lightning);
@@ -44,12 +45,14 @@ public class Entity_StatusHandler : MonoBehaviour
         electrifyCo = StartCoroutine(ElectrifyEffectCo(duration));
     }
 
+    // when the status is accumulated, trigger the lightning strike
     private void DoLightningStrike(float damage)
     {
         Instantiate(lightningStrikeVfx, transform.position, Quaternion.identity);
         entityHealth.ReduceHp(damage);
     }
 
+    // stops the effect so statuses are reset after being triggered
     private void StopElectrifyEffect()
     {
         currentEffect = ElementType.None;
@@ -57,6 +60,7 @@ public class Entity_StatusHandler : MonoBehaviour
         entityVfx.StopAllVfx();
     }
 
+    // coroutine for how long the status effect is shown
     private IEnumerator ElectrifyEffectCo(float duration)
     {
         currentEffect = ElementType.Lightning;
@@ -66,6 +70,7 @@ public class Entity_StatusHandler : MonoBehaviour
         StopElectrifyEffect();
     }
 
+    // slows down the entity when hit based on resistances and other bonuses
     public void ApplyChillEffect(float duration, float slowMultiplier)
     {
         float iceResistance = entityStats.GetElementalResistance(ElementType.Ice);
@@ -77,6 +82,7 @@ public class Entity_StatusHandler : MonoBehaviour
         chilledEffectCo = StartCoroutine(ChillEffectCo(finalDuration, slowMultiplier));
     }
 
+    // coroutine that determines how long the chill effect lasts
     private IEnumerator ChillEffectCo(float duration, float slowMultiplier)
     {
         entity.SlowDownEntity(duration, slowMultiplier);
@@ -88,6 +94,7 @@ public class Entity_StatusHandler : MonoBehaviour
         currentEffect = ElementType.None;
     }
 
+    // applies the burn debuff after taking resistances and bonuses into account, which damages the entity over time
     public void ApplyBurnEffect(float duration, float fireDamage)
     {
         float fireResistance = entityStats.GetElementalResistance(ElementType.Fire);
@@ -96,6 +103,7 @@ public class Entity_StatusHandler : MonoBehaviour
         StartCoroutine(BurnEffectCo(duration, finalDamage));
     }
 
+    // coroutine that determines how long the burn effect lasts
     private IEnumerator BurnEffectCo(float duration, float totalDamage)
     {
         currentEffect = ElementType.Fire;
@@ -116,6 +124,7 @@ public class Entity_StatusHandler : MonoBehaviour
         currentEffect = ElementType.None;
     }
 
+    // determines if a certain status effect can be applied (unfinished for fire)
     public bool CanBeApplied(ElementType elementType)
     {
         if (elementType == ElementType.Lightning && currentEffect == ElementType.Lightning)

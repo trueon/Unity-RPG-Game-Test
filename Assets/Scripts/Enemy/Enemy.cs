@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices.WindowsRuntime;
 using Unity.VisualScripting;
 using UnityEditor;
@@ -48,6 +49,7 @@ public class Enemy : Entity
         base.Awake();
     }
 
+    // coroutine that slows down the enemy if inflicted with a status effect like cold
     protected override IEnumerator SlowDownEntityCo(float duration, float slowMultiplier)
     {
         float speedMultiplier = 1 - slowMultiplier;
@@ -87,14 +89,16 @@ public class Enemy : Entity
         hasBeenSlowed = false;
     }
 
-
+    // slows the enemy for a set amount of time
     public override void SlowDownEntity(float duration, float slowMultiplier)
     {
         base.SlowDownEntity(duration, slowMultiplier);
     }
 
+    // when enabled, the enemy may get parried when attacked so that they are stunned
     public void EnableCounterWindow(bool enable) => canBeStunned = enable;
 
+    // transitions the enemy into the dead state
     public override void EntityDeath()
     {
         base.EntityDeath();
@@ -102,6 +106,7 @@ public class Enemy : Entity
         stateMachine.ChangeState(deadState);
     }
 
+    // tries to enter the battle state, failing if it's already in it or currently attacking
     public void TryEnterBattleState(Transform player) 
     {
         if (stateMachine.currentState == battleState || stateMachine.currentState == attackState)
@@ -111,11 +116,13 @@ public class Enemy : Entity
         stateMachine.ChangeState(battleState);
     }
 
+    // moves the enemy back to the idle state if the player is killed
     private void HandlePlayerDeath()
     {
         stateMachine.ChangeState(idleState);
     }
 
+    // used to get the transform of the player for tracking purposes
     public Transform GetPlayerReference()
     {
         if (player == null)
@@ -124,12 +131,14 @@ public class Enemy : Entity
         return player;
     }
 
+    // ensures enemy doesn't run off of ledges unless in battle state
     public override void HandleCollisionDetection()
     {
         base.HandleCollisionDetection();
         isGrounded = Physics2D.Raycast(groundCheck.position, Vector2.down, groundCheckDistance, whatIsGround);
     }
 
+    // determines if player is in line of sight based on playerCheckDistance
     public RaycastHit2D PlayerDetected()
     {
         RaycastHit2D hit = Physics2D.Raycast(playerCheck.position, Vector2.right * facingDirection, playerCheckDistance, whatIsPlayer | whatIsGround);
@@ -140,6 +149,7 @@ public class Enemy : Entity
         return hit;
     }
 
+    // quality of life visuals for debugging raycasting
     public override void OnDrawGizmos()
     {
         base.OnDrawGizmos();

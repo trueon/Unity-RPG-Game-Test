@@ -30,12 +30,14 @@ public class Object_Buff : MonoBehaviour
         startPosition = transform.position;
     }
 
+    // makes the buff float around in an up/down motion
     private void Update()
     {
         float yOffset = Mathf.Sin(Time.time * floatSpeed) * floatRange;
         transform.position = startPosition + new Vector3(0, yOffset);
     }
 
+    // handles when the entity walks through the buff, and applies buffs on a timer
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (!canBeUsed)
@@ -45,6 +47,7 @@ public class Object_Buff : MonoBehaviour
         StartCoroutine(BuffCo(buffDuration));
     }
 
+    // coroutine for how long the buff lasts
     private IEnumerator BuffCo(float duration)
     {
         canBeUsed = false;
@@ -57,6 +60,7 @@ public class Object_Buff : MonoBehaviour
         Destroy(gameObject);
     }
 
+    // applies buffs 
     private void ApplyBuffs(bool apply)
     {
         foreach (var buff in buffs)

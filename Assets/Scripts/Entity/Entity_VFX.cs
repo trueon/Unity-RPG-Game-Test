@@ -33,6 +33,7 @@ public class Entity_VFX : MonoBehaviour
         originalHitVfxColor = hitVfxColor;
     }
 
+    // handles visual effects based on the player's elemental damage type
     public void PlayOnStatusVfx(float duration, ElementType elementType)
     {
         if (statusVfxCo != null)
@@ -48,6 +49,7 @@ public class Entity_VFX : MonoBehaviour
             statusVfxCo = StartCoroutine(PlayStatusVfxCo(duration, electrifyVfx));
     }
 
+    // disables the vfx when called
     public void StopAllVfx()
     {
         StopAllCoroutines();
@@ -55,6 +57,7 @@ public class Entity_VFX : MonoBehaviour
         sr.material = originalMaterial;
     }
 
+    // plays the coroutine that dictates how long the visual effect lasts
     private IEnumerator PlayStatusVfxCo(float duration, Color effectColor)
     {
         float tickInterval = 0.25f;
@@ -77,6 +80,7 @@ public class Entity_VFX : MonoBehaviour
         sr.color = Color.white;
     }
 
+    // creates an on-hit visual effect that differs based on whether or not the attack was a crit
     public void CreateOnHitVFX(Transform target, bool isCrit)
     {
         GameObject hitPrefab = isCrit ? critHitVfx : hitVfx;
@@ -89,6 +93,7 @@ public class Entity_VFX : MonoBehaviour
             vfx.transform.Rotate(0, 180, 0);
     }
 
+    // changes the on-hit effect to blue if the enemy is chilled
     public void UpdateOnHitColor(ElementType elementType)
     {
         if (elementType == ElementType.Ice)
@@ -98,6 +103,7 @@ public class Entity_VFX : MonoBehaviour
             hitVfxColor = originalHitVfxColor;
     }
 
+    // makes the enemy highlighted red when hit to show impact
     public void PlayOnDamageVfx()
     {
         if (onDamageVfxCoroutine != null)
@@ -106,6 +112,7 @@ public class Entity_VFX : MonoBehaviour
         onDamageVfxCoroutine = StartCoroutine(OnDamageVfxCo());
     }
 
+    // coroutine that dictates how long the onDamageVfx lasts
     private IEnumerator OnDamageVfxCo()
     {
         sr.material = onDamageMaterial;
